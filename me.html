@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>학적 및 프로젝트 정보 - 보기 쉬운 학점 및 성적</title>
+  <style>
+    body {
+      background-color: #f4f4f4;
+      font-family: "맑은 고딕", sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* 상단 헤더 */
+    .header {
+      background-color: #003366;
+      color: white;
+      padding: 15px 20px;
+      overflow: hidden;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 20px;
+      float: left;
+    }
+
+    .user-info {
+      float: right;
+      font-size: 13px;
+      margin-top: 3px;
+    }
+
+    .user-info a {
+      color: white;
+      text-decoration: underline;
+      font-weight: bold;
+      margin-right: 10px;
+    }
+
+    .btn-logout {
+      background-color: white;
+      color: #003366;
+      border: none;
+      padding: 4px 8px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    /* 상단 메뉴바 */
+    .menu-bar {
+      background-color: #eeeeee;
+      border-bottom: 1px solid #cccccc;
+      padding: 10px 20px;
+    }
+
+    .menu-bar a {
+      text-decoration: none;
+      color: #333333;
+      font-size: 14px;
+      margin-right: 15px;
+      font-weight: bold;
+    }
+
+    /* 메인 영역 */
+    .container {
+      width: 900px;
+      margin: 20px auto;
+    }
+
+    .box {
+      background-color: white;
+      border: 1px solid #cccccc;
+      padding: 20px;
+      margin-bottom: 15px;
+    }
+
+    .card-title {
+      margin-top: 0;
+      margin-bottom: 14px;
+      font-size: 16px;
+      color: #003366;
+      border-bottom: 1px solid #eeeeee;
+      padding-bottom: 8px;
+    }
+
+    /* 프로필 원형 아이콘 */
+    .profile-circle {
+      width: 75px;
+      height: 75px;
+      line-height: 75px;
+      text-align: center;
+      border-radius: 50%;
+      background-color: #003366;
+      color: white;
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .badge-status {
+      display: inline-block;
+      background-color: #e8f0fe;
+      color: #003366;
+      border: 1px solid #b3c6e7;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 2px 8px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    /* 2열 배치용 바깥 표 */
+    .layout-grid {
+      border-collapse: separate;
+      border-spacing: 12px;
+      margin-left: -12px;
+      width: 924px;
+    }
+
+    .layout-grid > tbody > tr > td {
+      width: 50%;
+      vertical-align: top;
+      background-color: white;
+      border: 1px solid #cccccc;
+      padding: 18px;
+    }
+
+    /* 프로젝트 정보 표 */
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .info-table, .info-table th, .info-table td {
+      border: 1px solid #cccccc;
+    }
+
+    .info-table th {
+      background-color: #eeeeee;
+      padding: 9px 10px;
+      text-align: left;
+      width: 35%;
+    }
+
+    .info-table td {
+      padding: 9px 10px;
+    }
+
+    /* 체크리스트 목록 */
+    .check-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 13px;
+      line-height: 2;
+    }
+
+    .check-mark {
+      color: green;
+      font-weight: bold;
+      margin-right: 6px;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: gray;
+      padding: 20px 0;
+      border-top: 1px solid #cccccc;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 헤더 -->
+  <div class="header">
+    <h1>동의대학교 DAP 성적 관리</h1>
+    <div class="user-info">
+      <a href="me.html">남현제님 (20263226)</a>
+      <button type="button" class="btn-logout btn-logout-action">로그아웃</button>
+    </div>
+  </div>
+
+  <!-- 메뉴바 -->
+  <div class="menu-bar">
+    <a href="index.html">종합 대시보드</a>
+    <a href="grades.html">성적 조회</a>
+    <a href="analysis.html">성적 분석</a>
+    <a href="credits.html">이수 학점 현황</a>
+    <a href="goal-tracker.html">목표 학점</a>
+    <a href="analysis.html#compare">성적 비교</a>
+  </div>
+
+  <!-- 메인 내용 -->
+  <div class="container">
+
+    <!-- 학생 기본 프로필 -->
+    <div class="box">
+      <table style="width: 100%; border-collapse: collapse;">
+        <tr>
+          <td style="width: 95px; vertical-align: middle;">
+            <div class="profile-circle">남</div>
+          </td>
+          <td style="vertical-align: middle;">
+            <div style="margin-bottom: 6px;">
+              <span style="font-size: 22px; font-weight: bold; color: #222222;">남현제</span>
+              <span style="font-size: 13px; color: #666666; margin-left: 4px;">(NAM HYUN JE)</span>
+              <span class="badge-status">정규 재학</span>
+            </div>
+            <div style="font-size: 14px; color: #444444; margin-bottom: 8px;">
+              동의대학교 IT융합대학 컴퓨터소프트웨어공학전공 | 3학년 (등록 6학기차)
+            </div>
+            <div style="font-size: 13px; color: #555555;">
+              학번: <b>20263226</b> &nbsp;|&nbsp;
+              지도교수: <b>장희숙 교수님</b> &nbsp;|&nbsp;
+              수강과목: <b>프로그래밍언어입문</b>
+            </div>
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- 하단 2열: 프로젝트 계획서 정보 / 구현 체크리스트 -->
+    <table class="layout-grid">
+      <tr>
+        <!-- 왼쪽: 프로젝트 계획서 정보 -->
+        <td>
+          <h3 class="card-title">1. 프로젝트 계획서 정보</h3>
+          <table class="info-table">
+            <tbody>
+              <tr>
+                <th>교과목명</th>
+                <td><b>프로그래밍언어입문</b></td>
+              </tr>
+              <tr>
+                <th>담당교수</th>
+                <td><b>장희숙 교수님</b></td>
+              </tr>
+              <tr>
+                <th>프로젝트명</th>
+                <td><b>보기 쉬운 학점 및 성적</b></td>
+              </tr>
+              <tr>
+                <th>팀구성원 (학번/성명)</th>
+                <td><b>20263226 / 남현제</b></td>
+              </tr>
+              <tr>
+                <th>참고자료</th>
+                <td>동의대학교 DAP 시스템 (<a href="https://dap.deu.ac.kr" target="_blank" style="color: #003366;">dap.deu.ac.kr</a>)</td>
+              </tr>
+            </tbody>
+          </table>
+        </td>
+
+        <!-- 오른쪽: 스토리 요구사항 구현 상태 -->
+        <td>
+          <h3 class="card-title">2. 스토리 요구사항 구현 상태</h3>
+          <ul class="check-list">
+            <li><span class="check-mark">[완료]</span>① 로그인 후 개인 성적 데이터를 불러온다.</li>
+            <li><span class="check-mark">[완료]</span>② 학기별 성적을 그래프로 시각화 한다. (학점 추세 라인)</li>
+            <li><span class="check-mark">[완료]</span>③ “성적 분석”에서 평균 학점, 전공/교양 비율(60:40) 확인.</li>
+            <li><span class="check-mark">[완료]</span>④ “이수 학점 현황”에서 85 / 140학점 (60.7%) 진행도 표시.</li>
+            <li><span class="check-mark">[완료]</span>⑤ A~F 등급별 필요 학점 자동 계산 (A 12학점, B 6학점 등).</li>
+            <li><span class="check-mark">[완료]</span>⑥ 목표 학점(3.5) 설정 및 달성률(75%) 원형 게이지 표시.</li>
+          </ul>
+        </td>
+      </tr>
+    </table>
+
+    <div class="footer">
+      프로그래밍언어입문 | 담당교수: 장희숙 교수님 | 개발자: 20263226 남현제
+    </div>
+
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>종합 대시보드 - 보기 쉬운 학점 및 성적</title>
+  <!-- Chart.js 불러오기 -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      background-color: #f4f4f4;
+      font-family: "맑은 고딕", sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* 상단 헤더 */
+    .header {
+      background-color: #003366;
+      color: white;
+      padding: 15px 20px;
+      overflow: hidden;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 20px;
+      float: left;
+    }
+
+    .user-info {
+      float: right;
+      font-size: 13px;
+      margin-top: 3px;
+    }
+
+    .user-info a {
+      color: white;
+      text-decoration: none;
+      margin-right: 10px;
+    }
+
+    .btn-logout {
+      background-color: white;
+      color: #003366;
+      border: none;
+      padding: 4px 8px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    /* 상단 메뉴바 */
+    .menu-bar {
+      background-color: #eeeeee;
+      border-bottom: 1px solid #cccccc;
+      padding: 10px 20px;
+    }
+
+    .menu-bar a {
+      text-decoration: none;
+      color: #333333;
+      font-size: 14px;
+      margin-right: 15px;
+      font-weight: bold;
+    }
+
+    .menu-bar a.active {
+      color: #003366;
+      text-decoration: underline;
+    }
+
+    /* 메인 영역 */
+    .container {
+      width: 900px;
+      margin: 20px auto;
+    }
+
+    .info-bar {
+      background-color: #e8f0fe;
+      border: 1px solid #b3c6e7;
+      padding: 10px 15px;
+      font-size: 13px;
+      margin-bottom: 15px;
+      overflow: hidden;
+    }
+
+    /* 2열 배치용 바깥 표 */
+    .layout-grid {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 12px;
+      margin-left: -12px;
+      width: 924px;
+    }
+
+    .layout-grid > tbody > tr > td {
+      width: 50%;
+      vertical-align: top;
+      background-color: white;
+      border: 1px solid #cccccc;
+      padding: 18px;
+    }
+
+    .card-title {
+      margin-top: 0;
+      margin-bottom: 14px;
+      font-size: 16px;
+      color: #003366;
+      border-bottom: 1px solid #eeeeee;
+      padding-bottom: 8px;
+    }
+
+    /* 성적 조회 미니 표 */
+    .mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    .mini-table, .mini-table th, .mini-table td {
+      border: 1px solid #cccccc;
+    }
+
+    .mini-table th {
+      background-color: #eeeeee;
+      padding: 7px;
+      text-align: center;
+    }
+
+    .mini-table td {
+      padding: 7px;
+      text-align: center;
+    }
+
+    /* 진행률 막대바 */
+    .bar-bg {
+      width: 100%;
+      height: 22px;
+      background-color: #dddddd;
+      margin: 10px 0;
+    }
+
+    .bar-teal {
+      height: 100%;
+      background-color: #006666;
+    }
+
+    .bar-red {
+      height: 100%;
+      background-color: #cc4433;
+    }
+
+    /* 버튼 및 링크 */
+    .btn-blue {
+      background-color: #003366;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .link-more {
+      font-size: 13px;
+      color: #003366;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .card-bottom {
+      margin-top: 12px;
+      padding-top: 8px;
+      border-top: 1px solid #eeeeee;
+      font-size: 12px;
+      color: #555555;
+      overflow: hidden;
+    }
+
+    /* 원형 게이지 */
+    .gauge-wrap {
+      width: 120px;
+      height: 120px;
+      position: relative;
+      margin: 0 auto;
+    }
+
+    .gauge-text {
+      position: absolute;
+      top: 38px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: gray;
+      padding: 20px 0;
+      border-top: 1px solid #cccccc;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 헤더 -->
+  <div class="header">
+    <h1>동의대학교 DAP 성적 관리</h1>
+    <div class="user-info">
+      <a href="me.html">남현제님 (20263226)</a>
+      <button type="button" class="btn-logout btn-logout-action">로그아웃</button>
+    </div>
+  </div>
+
+  <!-- 메뉴바 -->
+  <div class="menu-bar">
+    <a href="index.html" class="active">종합 대시보드</a>
+    <a href="grades.html">성적 조회</a>
+    <a href="analysis.html">성적 분석</a>
+    <a href="credits.html">이수 학점 현황</a>
+    <a href="goal-tracker.html">목표 학점</a>
+    <a href="analysis.html#compare">성적 비교</a>
+  </div>
+
+  <!-- 메인 내용 -->
+  <div class="container">
+
+    <div class="info-bar">
+      <span style="float: left;">
+        교과목명: <b>프로그래밍언어입문</b> &nbsp;|&nbsp;
+        담당교수: <b>장희숙 교수님</b> &nbsp;|&nbsp;
+        학생: <b>20263226 남현제</b>
+      </span>
+      <span style="float: right; color: #555555;">동의대학교 DAP 시스템 직관성 개선</span>
+    </div>
+
+    <!-- 6개 카드 2열 배치 -->
+    <table class="layout-grid">
+      <tr>
+        <!-- 카드 1: 성적 조회 -->
+        <td>
+          <h3 class="card-title">1. 성적 조회</h3>
+          <table class="mini-table">
+            <thead>
+              <tr>
+                <th>과목명</th>
+                <th>학점</th>
+                <th>성적</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b>미디어실습</b></td>
+                <td>3학점</td>
+                <td style="color: #003366; font-weight: bold;">A-</td>
+              </tr>
+              <tr>
+                <td><b>심리학개론</b></td>
+                <td>2학점</td>
+                <td style="color: #006666; font-weight: bold;">B+</td>
+              </tr>
+              <tr>
+                <td><b>프로그래밍언어입문</b></td>
+                <td>3학점</td>
+                <td style="color: #003366; font-weight: bold;">A+</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div style="overflow: hidden; margin-top: 10px;">
+            <a href="grades.html" class="link-more" style="float: left; margin-top: 4px;">전체 과목 보기 &gt;</a>
+            <button type="button" class="btn-blue" style="float: right;" onclick="window.print()">성적표 인쇄 (PDF)</button>
+          </div>
+        </td>
+
+        <!-- 카드 2: 성적 분석 -->
+        <td>
+          <h3 class="card-title">2. 성적 분석</h3>
+          <table style="width: 100%; border-collapse: collapse;">
+            <tr>
+              <td style="width: 50%; padding-right: 5px; text-align: center;">
+                <div style="font-size: 12px; font-weight: bold; color: #555555; margin-bottom: 4px;">학점 추세</div>
+                <div style="height: 130px; position: relative;">
+                  <canvas id="trendLineChart"></canvas>
+                </div>
+              </td>
+              <td style="width: 50%; padding-left: 5px; text-align: center;">
+                <div style="font-size: 12px; font-weight: bold; color: #555555; margin-bottom: 4px;">전공 / 교양 비율</div>
+                <div style="height: 130px; position: relative;">
+                  <canvas id="majorGeneralPieChart"></canvas>
+                </div>
+              </td>
+            </tr>
+          </table>
+
+          <div class="card-bottom">
+            <span style="float: left;">전체 평균: <b>3.68</b> / 4.50</span>
+            <span style="float: right;">전공 <b>51학점(60%)</b> | 교양 <b>34학점(40%)</b></span>
+          </div>
+        </td>
+      </tr>
+
+      <tr>
+        <!-- 카드 3: 이수 학점 현황 -->
+        <td>
+          <h3 class="card-title">3. 이수 학점 현황</h3>
+          <p style="font-size: 15px; font-weight: bold; margin: 0;">이수 학점 : 85 / 140 학점</p>
+
+          <div class="bar-bg">
+            <div class="bar-teal" style="width: 60.7%;"></div>
+          </div>
+
+          <p style="font-size: 14px; margin: 8px 0;">
+            졸업 요건 달성률 : <b style="color: #006666;">60.7%</b>
+          </p>
+
+          <div class="card-bottom">
+            <span style="float: left;">전공 기준(75학점): <b>51학점 이수</b></span>
+            <span style="float: right;">잔여 학점: <b style="color: #003366;">55학점</b></span>
+          </div>
+        </td>
+
+        <!-- 카드 4: A~F 등급별 목표 분석 -->
+        <td>
+          <h3 class="card-title">4. A~F 등급별 목표 분석</h3>
+          <p style="font-size: 15px; font-weight: bold; margin: 0;">이수 학점 : 85 / 140 학점</p>
+
+          <div class="bar-bg">
+            <div class="bar-red" style="width: 60.7%;"></div>
+          </div>
+
+          <p id="neededGradesGuide" style="font-size: 14px; margin: 8px 0;">
+            평균 3.5 달성을 위해 <b style="color: #cc0000;">A 12학점, B 6학점 필요</b>
+          </p>
+
+          <div class="card-bottom">
+            <span style="float: left;">기준: 다음 학기 18학점 수강 시</span>
+            <a href="goal-tracker.html" class="link-more" style="float: right;">상세 시뮬레이터 &gt;</a>
+          </div>
+        </td>
+      </tr>
+
+      <tr>
+        <!-- 카드 5: 등급별 학점 분포 -->
+        <td>
+          <h3 class="card-title">5. 등급별 학점 분포</h3>
+          <div style="height: 150px; position: relative;">
+            <canvas id="gradeBarChart"></canvas>
+          </div>
+
+          <div class="card-bottom" style="text-align: center;">
+            A등급: <b>42학점</b> &nbsp;|&nbsp;
+            B등급: <b>30학점</b> &nbsp;|&nbsp;
+            C등급: <b>13학점</b> &nbsp;|&nbsp;
+            D/F: <b>0학점</b>
+          </div>
+        </td>
+
+        <!-- 카드 6: 목표 학점 설정 -->
+        <td>
+          <h3 class="card-title">6. 목표 학점 설정</h3>
+          <table style="width: 100%; border-collapse: collapse;">
+            <tr>
+              <td style="width: 60%; vertical-align: middle; padding-right: 10px;">
+                <p style="font-size: 13px; margin: 0 0 6px 0;">
+                  <b>목표 학점 :</b>
+                  <span id="targetGpaDisplay" style="font-size: 20px; font-weight: bold; color: #003366; margin-left: 6px;">3.5</span>
+                </p>
+
+                <input type="range" id="dashboardTargetSlider" min="3.0" max="4.3" step="0.1" value="3.5"
+                       style="width: 100%;" oninput="onDashboardSliderChange(this.value)">
+
+                <p style="font-size: 12px; margin: 8px 0 4px 0;">목표 학점까지 <b>남은 학점 55학점</b></p>
+                <p style="font-size: 12px; color: green; font-weight: bold; margin: 0;">달성도 우수 (현실적 목표)</p>
+              </td>
+              <td style="width: 40%; text-align: center;">
+                <div class="gauge-wrap">
+                  <canvas id="goalGaugeChart"></canvas>
+                  <div class="gauge-text">
+                    <div style="font-size: 11px; color: gray;">달성률</div>
+                    <div id="gaugeCenterVal" style="font-size: 18px; font-weight: bold; color: #003366;">75%</div>
+                  </div>
+                </div>
+              </td>
+            </tr>
+          </table>
+
+          <div class="card-bottom">
+            <span style="float: left; margin-top: 3px;">현재 누적 평점: <b>3.68</b></span>
+            <a href="goal-tracker.html" class="link-more" style="float: right; margin-top: 3px;">계산기 바로가기 &gt;</a>
+          </div>
+        </td>
+      </tr>
+    </table>
+
+    <div class="footer">
+      프로그래밍언어입문 | 담당교수: 장희숙 교수님 | 개발자: 20263226 남현제
+    </div>
+
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    window.onload = function() {
+      renderTrendLineChart("trendLineChart");
+      renderMajorGeneralPieChart("majorGeneralPieChart");
+      renderGradeBarChart("gradeBarChart");
+      renderGoalGaugeChart("goalGaugeChart", 75);
+    };
+
+    // 목표 학점 슬라이더 조절 시 계산
+    function onDashboardSliderChange(val) {
+      var gpa = parseFloat(val);
+      document.getElementById("targetGpaDisplay").innerText = gpa.toFixed(1);
+
+      var result = ACADEMIC_DATA.calculateGradesNeededForTarget(gpa);
+      document.getElementById("neededGradesGuide").innerHTML =
+        "평균 " + gpa.toFixed(1) + " 달성을 위해 <b style='color: #cc0000;'>A " + result.reqA + "학점, B " + result.reqB + "학점 필요</b>";
+
+      var rate = Math.round(75 - (gpa - 3.5) * 25);
+      if (rate > 98) rate = 98;
+      if (rate < 45) rate = 45;
+
+      document.getElementById("gaugeCenterVal").innerText = rate + "%";
+      renderGoalGaugeChart("goalGaugeChart", rate);
+    }
+  </script>
+</body>
+</html>

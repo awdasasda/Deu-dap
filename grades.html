@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>성적 조회 - 보기 쉬운 학점 및 성적</title>
+  <style>
+    body {
+      background-color: #f4f4f4;
+      font-family: "맑은 고딕", sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* 상단 헤더 */
+    .header {
+      background-color: #003366;
+      color: white;
+      padding: 15px 20px;
+      overflow: hidden;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 20px;
+      float: left;
+    }
+
+    .user-info {
+      float: right;
+      font-size: 13px;
+      margin-top: 3px;
+    }
+
+    .user-info a {
+      color: white;
+      text-decoration: none;
+      margin-right: 10px;
+    }
+
+    .btn-logout {
+      background-color: white;
+      color: #003366;
+      border: none;
+      padding: 4px 8px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    /* 상단 메뉴바 */
+    .menu-bar {
+      background-color: #eeeeee;
+      border-bottom: 1px solid #cccccc;
+      padding: 10px 20px;
+    }
+
+    .menu-bar a {
+      text-decoration: none;
+      color: #333333;
+      font-size: 14px;
+      margin-right: 15px;
+      font-weight: bold;
+    }
+
+    .menu-bar a.active {
+      color: #003366;
+      text-decoration: underline;
+    }
+
+    /* 메인 영역 */
+    .container {
+      width: 900px;
+      margin: 20px auto;
+    }
+
+    .box {
+      background-color: white;
+      border: 1px solid #cccccc;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .box h3 {
+      margin-top: 0;
+      margin-bottom: 15px;
+      font-size: 16px;
+      color: #003366;
+      border-bottom: 1px solid #eeeeee;
+      padding-bottom: 8px;
+    }
+
+    /* 학기 선택 버튼 */
+    .filter-row {
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+
+    .btn-sem {
+      background-color: #eeeeee;
+      color: #333333;
+      border: 1px solid #bbbbbb;
+      padding: 5px 10px;
+      font-size: 13px;
+      cursor: pointer;
+      margin-right: 4px;
+      margin-bottom: 4px;
+    }
+
+    .btn-sem.active {
+      background-color: #003366;
+      color: white;
+      border: 1px solid #003366;
+      font-weight: bold;
+    }
+
+    .btn-print {
+      background-color: #003366;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      font-size: 13px;
+      cursor: pointer;
+      float: right;
+    }
+
+    .search-input {
+      padding: 5px;
+      font-size: 13px;
+      border: 1px solid #999999;
+      width: 200px;
+    }
+
+    .type-select {
+      padding: 5px;
+      font-size: 13px;
+      border: 1px solid #999999;
+      margin-right: 6px;
+    }
+
+    /* 성적표 테이블 */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 10px;
+    }
+
+    table, th, td {
+      border: 1px solid #cccccc;
+    }
+
+    th {
+      background-color: #eeeeee;
+      padding: 9px 6px;
+      text-align: center;
+    }
+
+    td {
+      padding: 8px 6px;
+      text-align: center;
+    }
+
+    .text-left {
+      text-align: left;
+      padding-left: 10px;
+    }
+
+    .grade-a {
+      color: #003366;
+      font-weight: bold;
+    }
+
+    .grade-b {
+      color: #006666;
+      font-weight: bold;
+    }
+
+    .grade-c {
+      color: #cc6600;
+      font-weight: bold;
+    }
+
+    .table-note {
+      font-size: 12px;
+      color: gray;
+      margin-top: 12px;
+      overflow: hidden;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: gray;
+      padding: 20px 0;
+      border-top: 1px solid #cccccc;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 헤더 -->
+  <div class="header">
+    <h1>동의대학교 DAP 성적 관리</h1>
+    <div class="user-info">
+      <a href="me.html">남현제님 (20263226)</a>
+      <button type="button" class="btn-logout btn-logout-action">로그아웃</button>
+    </div>
+  </div>
+
+  <!-- 메뉴바 -->
+  <div class="menu-bar">
+    <a href="index.html">종합 대시보드</a>
+    <a href="grades.html" class="active">성적 조회</a>
+    <a href="analysis.html">성적 분석</a>
+    <a href="credits.html">이수 학점 현황</a>
+    <a href="goal-tracker.html">목표 학점</a>
+    <a href="analysis.html#compare">성적 비교</a>
+  </div>
+
+  <!-- 메인 내용 -->
+  <div class="container">
+
+    <!-- 검색 및 필터 영역 -->
+    <div class="box">
+      <h3>학기별 성적 검색</h3>
+
+      <div class="filter-row" id="semButtons">
+        <b>학기 선택 : </b>
+        <button type="button" class="btn-sem active" onclick="selectSemester('all', this)">전체 학기</button>
+        <button type="button" class="btn-sem" onclick="selectSemester('2026-1', this)">2026-1학기 (3-1)</button>
+        <button type="button" class="btn-sem" onclick="selectSemester('2025-2', this)">2025-2학기 (2-2)</button>
+        <button type="button" class="btn-sem" onclick="selectSemester('2025-1', this)">2025-1학기 (2-1)</button>
+        <button type="button" class="btn-sem" onclick="selectSemester('2024-2', this)">2024-2학기 (1-2)</button>
+        <button type="button" class="btn-sem" onclick="selectSemester('2024-1', this)">2024-1학기 (1-1)</button>
+      </div>
+
+      <div class="filter-row" style="margin-bottom: 0; overflow: hidden;">
+        <div style="float: left;">
+          <b>이수구분 : </b>
+          <select id="typeSelect" class="type-select" onchange="changeFilter()">
+            <option value="all">전체 이수구분</option>
+            <option value="major-req">전공필수</option>
+            <option value="major-elec">전공선택</option>
+            <option value="gen-req">교양필수</option>
+            <option value="gen-elec">교양선택</option>
+          </select>
+
+          <input type="text" id="searchInput" class="search-input" placeholder="과목명 또는 교수명 검색" onkeyup="changeFilter()">
+        </div>
+
+        <button type="button" class="btn-print" onclick="window.print()">성적표 인쇄 (PDF)</button>
+      </div>
+    </div>
+
+    <!-- 성적표 테이블 영역 -->
+    <div class="box">
+      <h3>
+        취득 교과목 상세 성적표
+        <span style="float: right; font-size: 13px; font-weight: normal; color: #333333;">
+          총 취득 <b>85학점</b> | 평균 평점 : <b>3.68</b> / 4.50
+        </span>
+      </h3>
+
+      <table>
+        <thead>
+          <tr>
+            <th>이수학기</th>
+            <th>과목코드</th>
+            <th>이수구분</th>
+            <th>과목명</th>
+            <th>학점</th>
+            <th>취득성적</th>
+            <th>평점</th>
+            <th>담당교수</th>
+            <th>상태</th>
+          </tr>
+        </thead>
+        <tbody id="gradesTableBody">
+          <!-- 자바스크립트로 성적 목록 출력 -->
+        </tbody>
+      </table>
+
+      <div class="table-note">
+        <span style="float: left;">※ A-, B+, A+ 등 등급별 환산 기준은 동의대 DAP 학칙에 따릅니다.</span>
+        <span style="float: right; color: #003366; font-weight: bold;">20263226 남현제 (컴퓨터소프트웨어공학)</span>
+      </div>
+    </div>
+
+    <div class="footer">
+      프로그래밍언어입문 | 담당교수: 장희숙 교수님 | 개발자: 20263226 남현제
+    </div>
+
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    var activeSem = "all";
+    var activeType = "all";
+    var searchKeyword = "";
+
+    window.onload = function() {
+      renderTable();
+    };
+
+    // 학기 버튼 클릭했을 때
+    function selectSemester(sem, btn) {
+      activeSem = sem;
+
+      var buttons = document.getElementById("semButtons").getElementsByTagName("button");
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].className = "btn-sem";
+      }
+      btn.className = "btn-sem active";
+
+      renderTable();
+    }
+
+    // 이수구분이나 검색어 바꿨을 때
+    function changeFilter() {
+      activeType = document.getElementById("typeSelect").value;
+      searchKeyword = document.getElementById("searchInput").value.toLowerCase();
+      renderTable();
+    }
+
+    // 성적표 그리기
+    function renderTable() {
+      var tbody = document.getElementById("gradesTableBody");
+      var html = "";
+      var count = 0;
+
+      for (var i = 0; i < ACADEMIC_DATA.semesters.length; i++) {
+        var s = ACADEMIC_DATA.semesters[i];
+
+        if (activeSem != "all" && s.id != activeSem) {
+          continue;
+        }
+
+        for (var j = 0; j < s.courses.length; j++) {
+          var c = s.courses[j];
+
+          if (activeType != "all" && c.typeCode != activeType) {
+            continue;
+          }
+
+          if (searchKeyword != "") {
+            var nameMatch = c.name.toLowerCase().indexOf(searchKeyword) != -1;
+            var profMatch = c.prof.toLowerCase().indexOf(searchKeyword) != -1;
+            if (!nameMatch && !profMatch) {
+              continue;
+            }
+          }
+
+          var gradeClass = "grade-c";
+          if (c.grade.indexOf("A") == 0) {
+            gradeClass = "grade-a";
+          } else if (c.grade.indexOf("B") == 0) {
+            gradeClass = "grade-b";
+          }
+
+          html += "<tr>";
+          html += "<td><b>" + s.shortName + "</b></td>";
+          html += "<td>" + c.code + "</td>";
+          html += "<td>" + c.type + "</td>";
+          html += "<td class='text-left'><b>" + c.name + "</b></td>";
+          html += "<td>" + c.credits + "학점</td>";
+          html += "<td class='" + gradeClass + "'>" + c.grade + "</td>";
+          html += "<td><b>" + c.gradePoint.toFixed(1) + "</b></td>";
+          html += "<td>" + c.prof + " 교수님</td>";
+          html += "<td style='color: green; font-weight: bold;'>취득</td>";
+          html += "</tr>";
+          count++;
+        }
+      }
+
+      if (count == 0) {
+        html = "<tr><td colspan='9' style='padding: 20px; color: gray;'>검색 결과가 없습니다.</td></tr>";
+      }
+
+      tbody.innerHTML = html;
+    }
+  </script>
+</body>
+</html>

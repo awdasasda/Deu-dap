@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>로그인 - 보기 쉬운 학점 및 성적</title>
+  <style>
+    body {
+      background-color: #f4f4f4;
+      font-family: "맑은 고딕", sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* 로그인 전체 박스 */
+    .login-box {
+      width: 420px;
+      margin: 70px auto;
+      background-color: white;
+      border: 1px solid #cccccc;
+      padding: 30px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #003366;
+      margin-top: 0;
+    }
+
+    .sub-title {
+      text-align: center;
+      font-size: 13px;
+      color: gray;
+      margin-bottom: 20px;
+    }
+
+    /* 프로젝트 정보 표 */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+
+    table, th, td {
+      border: 1px solid #cccccc;
+    }
+
+    th {
+      background-color: #eeeeee;
+      width: 30%;
+      padding: 6px;
+      text-align: center;
+    }
+
+    td {
+      padding: 6px;
+    }
+
+    /* 입력창 스타일 */
+    .input-group {
+      margin-bottom: 12px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 8px;
+      box-sizing: border-box;
+      border: 1px solid #999999;
+    }
+
+    .option-row {
+      font-size: 13px;
+      margin-bottom: 15px;
+    }
+
+    .option-row a {
+      float: right;
+      color: #003366;
+      text-decoration: none;
+    }
+
+    /* 버튼 스타일 */
+    .btn-login {
+      width: 100%;
+      padding: 10px;
+      background-color: #003366;
+      color: white;
+      border: none;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn-login:hover {
+      background-color: #002244;
+    }
+
+    .btn-demo {
+      width: 100%;
+      padding: 8px;
+      background-color: #eeeeee;
+      color: #333333;
+      border: 1px solid #bbbbbb;
+      font-size: 13px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: gray;
+      margin-top: 25px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-box">
+    <h2>동의대학교 DAP 로그인</h2>
+    <p class="sub-title">보기 쉬운 학점 및 성적 관리 사이트</p>
+
+    <!-- 프로젝트 정보 -->
+    <table>
+      <tr>
+        <th>과목명</th>
+        <td>프로그래밍언어입문 프로젝트</td>
+      </tr>
+      <tr>
+        <th>담당교수</th>
+        <td>장희숙 교수님</td>
+      </tr>
+      <tr>
+        <th>개발자</th>
+        <td>20263226 남현제</td>
+      </tr>
+      <tr>
+        <th>이수현황</th>
+        <td>졸업 요건(140학점) 대비 60.7% 이수</td>
+      </tr>
+    </table>
+
+    <hr>
+    <br>
+
+    <!-- 로그인 폼 -->
+    <form id="dapLoginForm" onsubmit="loginCheck(event)">
+      <div class="input-group">
+        <label for="loginStudentId">학번</label>
+        <input type="text" id="loginStudentId" value="20263226" required>
+      </div>
+
+      <div class="input-group">
+        <label for="loginPassword">비밀번호</label>
+        <input type="password" id="loginPassword" value="password1234!" required>
+      </div>
+
+      <div class="option-row">
+        <label>
+          <input type="checkbox" checked> 학번 저장
+        </label>
+        <a href="#" onclick="alert('DAP 시스템 관리자에게 문의하세요.'); return false;">비밀번호 찾기</a>
+      </div>
+
+      <button type="submit" class="btn-login">로그인</button>
+      <button type="button" class="btn-demo" onclick="demoLogin()">테스트 계정으로 바로 접속 (남현제)</button>
+    </form>
+
+    <div class="footer">
+      © 2026 동의대학교 전자공학과전공
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // 로그인 버튼 눌렀을 때
+    function loginCheck(e) {
+      e.preventDefault();
+      var id = document.getElementById("loginStudentId").value;
+
+      if (id == "") {
+        alert("학번을 입력해주세요.");
+        return;
+      }
+
+      localStorage.setItem("portal_user_logged_in", "true");
+      localStorage.setItem("portal_user_id", id);
+      alert("로그인되었습니다.");
+      location.href = "index.html";
+    }
+
+    // 테스트 계정 로그인
+    function demoLogin() {
+      document.getElementById("loginStudentId").value = "20263226";
+      document.getElementById("loginPassword").value = "password1234!";
+      localStorage.setItem("portal_user_logged_in", "true");
+      localStorage.setItem("portal_user_id", "20263226");
+      alert("남현제 학생으로 로그인합니다.");
+      location.href = "index.html";
+    }
+  </script>
+
+</body>
+</html>

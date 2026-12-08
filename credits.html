@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>이수 학점 현황 - 보기 쉬운 학점 및 성적</title>
+  <style>
+    body {
+      background-color: #f4f4f4;
+      font-family: "맑은 고딕", sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* 상단 헤더 */
+    .header {
+      background-color: #003366;
+      color: white;
+      padding: 15px 20px;
+      overflow: hidden;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 20px;
+      float: left;
+    }
+
+    .user-info {
+      float: right;
+      font-size: 13px;
+      margin-top: 3px;
+    }
+
+    .user-info a {
+      color: white;
+      text-decoration: none;
+      margin-right: 10px;
+    }
+
+    .btn-logout {
+      background-color: white;
+      color: #003366;
+      border: none;
+      padding: 4px 8px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    /* 상단 메뉴바 */
+    .menu-bar {
+      background-color: #eeeeee;
+      border-bottom: 1px solid #cccccc;
+      padding: 10px 20px;
+    }
+
+    .menu-bar a {
+      text-decoration: none;
+      color: #333333;
+      font-size: 14px;
+      margin-right: 15px;
+      font-weight: bold;
+    }
+
+    .menu-bar a.active {
+      color: #003366;
+      text-decoration: underline;
+    }
+
+    /* 메인 영역 */
+    .container {
+      width: 900px;
+      margin: 20px auto;
+    }
+
+    .notice-box {
+      background-color: #e8f0fe;
+      border: 1px solid #b3c6e7;
+      padding: 10px 15px;
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+
+    .box {
+      background-color: white;
+      border: 1px solid #cccccc;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .box h3 {
+      margin-top: 0;
+      margin-bottom: 15px;
+      font-size: 16px;
+      color: #003366;
+      border-bottom: 1px solid #eeeeee;
+      padding-bottom: 8px;
+    }
+
+    /* 진행률 막대바 */
+    .bar-bg {
+      width: 100%;
+      height: 20px;
+      background-color: #dddddd;
+      margin-top: 5px;
+      margin-bottom: 5px;
+    }
+
+    .bar-bg-big {
+      width: 100%;
+      height: 28px;
+      background-color: #dddddd;
+      margin: 10px 0;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background-color: #003366;
+    }
+
+    .item-row {
+      margin-bottom: 18px;
+    }
+
+    .item-text {
+      font-size: 14px;
+      margin: 0;
+    }
+
+    .item-sub {
+      font-size: 12px;
+      color: gray;
+      text-align: right;
+      margin: 0;
+    }
+
+    /* 졸업 요건 표 */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    table, th, td {
+      border: 1px solid #cccccc;
+    }
+
+    th {
+      background-color: #eeeeee;
+      padding: 10px;
+      text-align: center;
+    }
+
+    td {
+      padding: 10px;
+    }
+
+    .status-ok {
+      color: green;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .status-ing {
+      color: #cc6600;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: gray;
+      padding: 20px 0;
+      border-top: 1px solid #cccccc;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 헤더 -->
+  <div class="header">
+    <h1>동의대학교 DAP 성적 관리</h1>
+    <div class="user-info">
+      <a href="me.html">남현제님 (20263226)</a>
+      <button type="button" class="btn-logout btn-logout-action">로그아웃</button>
+    </div>
+  </div>
+
+  <!-- 메뉴바 -->
+  <div class="menu-bar">
+    <a href="index.html">종합 대시보드</a>
+    <a href="grades.html">성적 조회</a>
+    <a href="analysis.html">성적 분석</a>
+    <a href="credits.html" class="active">이수 학점 현황</a>
+    <a href="goal-tracker.html">목표 학점</a>
+    <a href="analysis.html#compare">성적 비교</a>
+  </div>
+
+  <!-- 메인 내용 -->
+  <div class="container">
+
+    <div class="notice-box">
+      <b>스토리 ④ :</b> “이수 학점 현황” 메뉴에서 전체 졸업 요건 학점 중 현재까지 몇 학점을 이수했는지 표시한다. (졸업 기준: 140학점)
+    </div>
+
+    <!-- 1. 전체 졸업 요건 진행률 -->
+    <div class="box">
+      <h3>1. 졸업 요건 이수 총괄 현황</h3>
+      <p style="font-size: 18px; font-weight: bold; margin: 0;">
+        현재 이수 학점 : 85 / 140 학점 <span style="color: #003366;">(달성률 60.7%)</span>
+      </p>
+
+      <div class="bar-bg-big">
+        <div class="bar-fill" style="width: 60.7%; background-color: #006666;"></div>
+      </div>
+
+      <p style="font-size: 12px; color: gray; margin: 0;">
+        입학(0학점) → 1학년(32학점) → 2학년(67학점) → <b>현재 3학년(85학점)</b> → 졸업 기준(140학점)
+      </p>
+    </div>
+
+    <!-- 2. 이수구분별 상세 진행률 -->
+    <div class="box">
+      <h3>2. 이수구분별 상세 진행률</h3>
+
+      <div class="item-row">
+        <p class="item-text"><b>전공 과목</b> (기준 75학점 중 60% 비중) — <b>51 / 75학점 (68.0%)</b></p>
+        <div class="bar-bg">
+          <div class="bar-fill" style="width: 68%; background-color: #003366;"></div>
+        </div>
+        <p class="item-sub">잔여 필요: 24학점</p>
+      </div>
+
+      <div class="item-row">
+        <p class="item-text"><b>교양 과목</b> (기준 45학점 중 40% 비중) — <b>34 / 45학점 (75.6%)</b></p>
+        <div class="bar-bg">
+          <div class="bar-fill" style="width: 75.6%; background-color: #cc7700;"></div>
+        </div>
+        <p class="item-sub">잔여 필요: 11학점</p>
+      </div>
+
+      <div class="item-row" style="margin-bottom: 0;">
+        <p class="item-text"><b>일반선택 / 자율</b> (기준 20학점) — <b>0 / 20학점 (0.0%)</b></p>
+        <div class="bar-bg">
+          <div class="bar-fill" style="width: 0%; background-color: #888888;"></div>
+        </div>
+        <p class="item-sub">4학년 산학인턴십 및 자율선택 예정: 20학점</p>
+      </div>
+    </div>
+
+    <!-- 3. 졸업 필수 인증 요건 -->
+    <div class="box">
+      <h3>3. 졸업 필수 인증 요건 (DAP 기준)</h3>
+      <table>
+        <tr>
+          <th style="width: 28%;">인증 항목</th>
+          <th>세부 내용</th>
+          <th style="width: 15%;">상태</th>
+        </tr>
+        <tr>
+          <td><b>공학인증 (ABEEK) 요건</b></td>
+          <td>전문교양 18 / BSM 30 / 전공 60학점 충족</td>
+          <td class="status-ok">충족</td>
+        </tr>
+        <tr>
+          <td><b>외국어 공인인증 (TOEIC)</b></td>
+          <td>기준 750점 이상 (취득: 820점)</td>
+          <td class="status-ok">충족</td>
+        </tr>
+        <tr>
+          <td><b>사회봉사 30시간</b></td>
+          <td>36시간 이수 승인 완료</td>
+          <td class="status-ok">충족</td>
+        </tr>
+        <tr>
+          <td><b>캡스톤디자인 / 졸업작품</b></td>
+          <td>캡스톤디자인 1 수강 진행 중</td>
+          <td class="status-ing">진행 중</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="footer">
+      프로그래밍언어입문 | 담당교수: 장희숙 교수님 | 개발자: 20263226 남현제
+    </div>
+
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
